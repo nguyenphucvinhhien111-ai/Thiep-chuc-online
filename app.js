@@ -514,6 +514,17 @@ function playCardMusic() {
   }
 }
 
+function setMusicMuted(muted) {
+  bgAudio.muted = muted;
+  if (ytPlayer && ytReady) {
+    if (muted && typeof ytPlayer.mute === "function") ytPlayer.mute();
+    else if (!muted && typeof ytPlayer.unMute === "function") ytPlayer.unMute();
+  }
+  if (masterGain && audioCtx) {
+    masterGain.gain.setValueAtTime(muted ? 0 : 1, audioCtx.currentTime);
+  }
+}
+
 function stopCardMusic() {
   isMusicPlaying = false;
   if (!bgAudio.paused) {
@@ -550,6 +561,7 @@ const HOLIDAY_MELODIES = {
 };
 
 let audioCtx = null;
+let masterGain = null;
 let melodyTimer = null;
 
 function stopDefaultMelody() {
@@ -562,7 +574,12 @@ function stopDefaultMelody() {
 function playChimeMelody() {
   try {
     stopDefaultMelody();
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = soundEnabled ? 1 : 0;
+      masterGain.connect(audioCtx.destination);
+    }
     if (audioCtx.state === "suspended") {
       audioCtx.resume().catch(() => {});
     }
@@ -586,7 +603,7 @@ function playChimeMelody() {
         gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.95);
 
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(masterGain || audioCtx.destination);
         osc.start(start);
         osc.stop(start + 1.0);
       });
@@ -847,7 +864,10 @@ const mobileLetterOrb = document.getElementById("mobile-letter-orb");
 if (mobileLetterOrb) {
   mobileLetterOrb.addEventListener("click", () => {
     document.body.classList.add("mobile-orb-opened");
-    if (soundEnabled) playCardMusic();
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    if (soundEnabled || isRecipientMode) playCardMusic();
   });
 }
 
@@ -909,12 +929,11 @@ document.getElementById("btn-cycle-bg").addEventListener("click", () => {
 document.getElementById("btn-sound").addEventListener("click", () => {
   soundEnabled = !soundEnabled;
   document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
-  if (soundEnabled) {
+  setMusicMuted(!soundEnabled);
+  if (soundEnabled && !isActuallyPlaying()) {
     playCardMusic();
-    showToast("🎵 Đã bật nhạc nền");
-  } else {
-    stopCardMusic();
   }
+  showToast(soundEnabled ? "🔊 Đã bật âm thanh" : "🔇 Đã tắt tiếng");
 });
 
 function saveCurrentEditorTab() {

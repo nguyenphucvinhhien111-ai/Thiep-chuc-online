@@ -475,28 +475,34 @@ body[data-holiday="tet"] .swaying-lanterns {
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(15, 15, 20, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
 }
 
 .icon-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 13px;
+  padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--text-main);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.25s var(--ease-spring), background 0.25s ease;
+  transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
 }
 
 .icon-btn:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
 .icon-btn.primary-glow {
@@ -1656,9 +1662,10 @@ body.mobile-orb-opened .holiday-badge {
     display: none;
   }
   .top-actions {
-    width: 100%;
+    width: auto;
     justify-content: center;
-    gap: 10px;
+    gap: 4px;
+    padding: 4px 6px;
   }
   .icon-btn {
     padding: 7px 10px;
