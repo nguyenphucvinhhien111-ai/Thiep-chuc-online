@@ -471,7 +471,13 @@ function tryAutoPlayRecipientMusic() {
   if (!soundEnabled && !isRecipientMode) return;
   playCardMusic();
   const unlock = () => {
-    if (!isMusicPlaying && (soundEnabled || isRecipientMode)) {
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().then(() => {
+        isMusicPlaying = false;
+        playCardMusic();
+      });
+    } else if (!isMusicPlaying || (customData.music && !extractYouTubeId(customData.music) && bgAudio.paused)) {
+      isMusicPlaying = false;
       playCardMusic();
     }
     document.removeEventListener("pointerdown", unlock);
@@ -550,7 +556,13 @@ function playChimeMelody() {
   try {
     stopDefaultMelody();
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    if (audioCtx.state === "suspended") {
+      isMusicPlaying = false;
+      return;
+    }
 
     const playOnce = () => {
       if (!soundEnabled && !isRecipientMode) return;
