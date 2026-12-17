@@ -213,14 +213,38 @@ function applyHoliday(key, keepCustomMsg = false) {
   }
 }
 
-function renderCardText() {
+let typewriterTimer = null;
+
+function typeWriteMessage(text) {
+  if (typewriterTimer) clearInterval(typewriterTimer);
+  const full = String(text || "");
+  displayMsg.textContent = "";
+  let i = 0;
+  typewriterTimer = setInterval(() => {
+    i++;
+    displayMsg.textContent = full.slice(0, i) + (i < full.length ? " |" : "");
+    if (i >= full.length) {
+      clearInterval(typewriterTimer);
+      typewriterTimer = null;
+      displayMsg.textContent = full;
+    }
+  }, 24);
+}
+
+function renderCardText(useTypewriter = false) {
   const data = HOLIDAYS[currentHoliday];
   const firstCard = customData.cards[0] || { to: "Bạn thân mến", from: "Người gửi" };
   const card = customData.cards[currentCardIdx] || firstCard;
   cardDate.textContent = customData.cards.length > 1 ? `${data.date} • Trang ${currentCardIdx + 1}` : data.date;
   displayTo.textContent = firstCard.to || "Bạn thân mến";
   displayFrom.textContent = firstCard.from || "Người gửi";
-  displayMsg.textContent = card.msg || data.wishes[(wishIndex + currentCardIdx) % data.wishes.length];
+  const msgText = card.msg || data.wishes[(wishIndex + currentCardIdx) % data.wishes.length];
+  if (useTypewriter) {
+    typeWriteMessage(msgText);
+  } else {
+    if (typewriterTimer) clearInterval(typewriterTimer);
+    displayMsg.textContent = msgText;
+  }
 
   if (cardPager) {
     const total = customData.cards.length;
@@ -244,7 +268,7 @@ function flipToCard(nextIdx) {
   greetingCard.classList.add("flipping");
   setTimeout(() => {
     currentCardIdx = nextIdx;
-    renderCardText();
+    renderCardText(true);
   }, 240);
   setTimeout(() => {
     greetingCard.classList.remove("flipping");
@@ -266,6 +290,7 @@ function openCard() {
   isCardOpen = true;
   envelopeWrapper.classList.add("open");
   triggerCelebrationBurst();
+  setTimeout(() => renderCardText(true), 450);
   if (soundEnabled || isRecipientMode) playCardMusic();
 }
 
