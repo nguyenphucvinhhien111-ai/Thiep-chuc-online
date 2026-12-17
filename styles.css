@@ -171,7 +171,6 @@ body {
   background-repeat: no-repeat;
   background-position: center;
   opacity: 0.45;
-  filter: saturate(1.15) contrast(1.05);
   transition: background-image 0.45s ease, opacity 0.45s ease;
   will-change: opacity, transform;
 }
