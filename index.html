@@ -18,9 +18,9 @@
 <body data-holiday="tet">
   <script>
     (function(){
-      var h = location.hash.replace("#", "");
-      if (/^(tet|christmas|newyear|valentine|birthday|midautumn|womensday)$/.test(h)) {
-        document.body.setAttribute("data-holiday", h);
+      var p = location.pathname.replace(/^\/|\/$/g, "") || location.hash.replace("#", "");
+      if (/^(tet|christmas|newyear|valentine|birthday|midautumn|womensday)$/.test(p)) {
+        document.body.setAttribute("data-holiday", p);
       }
     })();
   </script>

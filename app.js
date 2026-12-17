@@ -345,8 +345,9 @@ function loadFromURL() {
   if (params.get("ms")) customData.musicStart = Math.max(0, Number(params.get("ms")) || 0);
   if (params.get("me")) customData.musicEnd = Math.max(0, Number(params.get("me")) || 0);
 
+  const pathHoliday = window.location.pathname.replace(/^\/|\/$/g, "");
   const hashHoliday = window.location.hash.replace("#", "");
-  const initialHoliday = (h && HOLIDAYS[h]) ? h : (hashHoliday && HOLIDAYS[hashHoliday] ? hashHoliday : "tet");
+  const initialHoliday = (h && HOLIDAYS[h]) ? h : (pathHoliday && HOLIDAYS[pathHoliday] ? pathHoliday : (hashHoliday && HOLIDAYS[hashHoliday] ? hashHoliday : "tet"));
   applyHoliday(initialHoliday, Boolean(msg));
 }
 
@@ -774,7 +775,7 @@ holidayPills.forEach((pill) => {
   pill.addEventListener("click", () => {
     const key = pill.dataset.holiday;
     if (!isRecipientMode) {
-      history.replaceState(null, "", `#${key}`);
+      history.replaceState(null, "", `/${key}`);
     }
     applyHoliday(key);
   });

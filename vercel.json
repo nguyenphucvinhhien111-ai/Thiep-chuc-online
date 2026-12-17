@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/(tet|christmas|newyear|valentine|birthday|midautumn|womensday)",
+      "destination": "/index.html"
+    }
+  ]
+}
