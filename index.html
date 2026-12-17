@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp online</title>
+  <link rel="icon" type="image/png" href="./logo/Logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Thiệp online ✨" />
+  <meta property="og:description" content="Bạn vừa nhận được một tấm thiệp chúc mừng! Chạm để mở phong bì nhé." />
+  <meta property="og:image" content="./logo/Logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,600;0,700;1,600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-holiday="tet">
+  <!-- Holiday Background Photo Layer -->
+  <div class="bg-photo" aria-hidden="true"></div>
+
+  <!-- 60fps Particle & Ambient Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Ambient Glow Orbs -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Decorative Swaying Lanterns (Tết Nguyên Đán only) -->
+  <div class="swaying-lanterns" aria-hidden="true">
+    <div class="lantern-item">
+      <div class="lantern-string"></div>
+      <div class="lantern-body">Phúc</div>
+    </div>
+    <div class="lantern-item delay">
+      <div class="lantern-string tall"></div>
+      <div class="lantern-body">Lộc</div>
+    </div>
+    <div class="lantern-item delay-2">
+      <div class="lantern-string"></div>
+      <div class="lantern-body">Thọ</div>
+    </div>
+  </div>
+
+  <!-- Top Navigation / Holiday Selector -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-icon" id="brand-icon">🏮</span>
+      <span class="brand-text">Thiệp Chúc Mừng</span>
+    </div>
+
+    <nav class="holiday-nav" aria-label="Chọn ngày lễ">
+      <button class="holiday-pill active" data-holiday="tet">🏮 Tết Nguyên Đán</button>
+      <button class="holiday-pill" data-holiday="christmas">🎄 Giáng Sinh</button>
+      <button class="holiday-pill" data-holiday="newyear">🎆 Năm Mới</button>
+      <button class="holiday-pill" data-holiday="valentine">💖 Valentine</button>
+      <button class="holiday-pill" data-holiday="birthday">🎂 Sinh Nhật</button>
+      <button class="holiday-pill" data-holiday="midautumn">🌕 Trung Thu</button>
+      <button class="holiday-pill" data-holiday="womensday">🌸 8/3</button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="mobile-letter-orb" id="mobile-letter-orb" aria-label="Chạm để mở phong bì">
+        <span class="orb-envelope">✉️</span>
+        <span class="orb-badge">1</span>
+      </button>
+      <button class="icon-btn" id="btn-cycle-bg" title="Đổi ảnh nền" aria-label="Đổi ảnh nền">
+        🖼️ <span id="bg-label">Nền 1</span>
+      </button>
+      <button class="icon-btn" id="btn-sound" title="Bật/Tắt nhạc nền nhẹ nhàng" aria-label="Bật/Tắt nhạc">
+        <span id="sound-icon">🔊</span>
+      </button>
+      <button class="icon-btn" id="btn-customize" title="Tạo thiệp" aria-label="Tạo thiệp">
+        ✏️ <span>Tạo thiệp</span>
+      </button>
+      <button class="icon-btn admin-only" id="btn-preview-recipient" title="Xem thử giao diện người nhận" aria-label="Xem thử giao diện người nhận">
+        👁️ <span>Xem thử</span>
+      </button>
+      <button class="icon-btn primary-glow" id="btn-share" title="Sao chép link gửi tặng" aria-label="Chia sẻ thiệp">
+        🔗 <span>Gửi thiệp</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage: 3D Interactive Envelope & Greeting Card -->
+  <main class="stage">
+    <div class="holiday-badge" id="holiday-badge">Chúc Mừng Năm Mới</div>
+
+    <div class="envelope-wrapper" id="envelope-wrapper" tabindex="0" role="button" aria-label="Nhấn để mở thiệp chúc mừng">
+      <div class="envelope" id="envelope">
+        <!-- Back of envelope -->
+        <div class="envelope-back"></div>
+
+        <!-- The Greeting Card inside -->
+        <article class="greeting-card" id="greeting-card">
+          <button type="button" class="card-close-btn" id="btn-close-card" aria-label="Đóng thiệp">✕</button>
+          <div class="card-border">
+            <div class="card-ornament top-left">✦</div>
+            <div class="card-ornament top-right">✦</div>
+            <div class="card-ornament bottom-left">✦</div>
+            <div class="card-ornament bottom-right">✦</div>
+
+            <div class="card-header">
+              <span class="card-emoji" id="card-emoji">🧧</span>
+              <h1 class="card-title" id="card-title">An Khang Thịnh Vượng</h1>
+            </div>
+
+            <p class="card-recipient">
+              Gửi <span id="display-to">Bạn thân mến</span>,
+            </p>
+
+            <p class="card-message" id="display-msg">
+              Chúc bạn một năm mới tràn đầy sức khỏe, niềm vui, vạn sự như ý và gặt hái thật nhiều thành công rực rỡ!
+            </p>
+
+            <div class="card-footer">
+              <span class="card-date" id="card-date">Xuân Bính Ngọ 2026</span>
+              <span class="card-sender">Thân mến, <strong id="display-from">Người gửi</strong></span>
+            </div>
+
+            <div class="card-pager" id="card-pager" hidden>
+              <button type="button" class="pager-btn" id="btn-prev-page" aria-label="Thiệp trước">‹ Trước</button>
+              <span class="pager-info" id="pager-info">1 / 1</span>
+              <button type="button" class="pager-btn" id="btn-next-page" aria-label="Thiệp tiếp theo">Tiếp ›</button>
+            </div>
+
+            <button type="button" class="card-lixi-btn" id="card-lixi-btn" hidden>
+              🧧 Mở Lì Xì May Mắn
+            </button>
+          </div>
+        </article>
+
+        <!-- Front flaps of envelope -->
+        <div class="envelope-front"></div>
+        <div class="envelope-flap" id="envelope-flap"></div>
+
+        <!-- Wax Seal -->
+        <div class="wax-seal" id="wax-seal">
+          <span id="seal-icon">✨</span>
+        </div>
+      </div>
+
+      <p class="tap-hint" id="tap-hint">✨ Nhấn vào phong bì để mở thiệp ✨</p>
+    </div>
+
+    <!-- Quick Action Bar below card -->
+    <div class="stage-controls">
+      <button class="ctrl-btn" id="btn-toggle-card">💌 Mở Thiệp</button>
+      <button class="ctrl-btn admin-only" id="btn-random-wish">🎲 Đổi lời chúc mẫu</button>
+      <button class="ctrl-btn" id="btn-burst">✨ Hiệu ứng đặc biệt</button>
+      <button class="ctrl-btn recipient-only" id="btn-send-heart">💖 Gửi lại tim</button>
+    </div>
+
+    <a href="./" class="create-own-link recipient-only" id="btn-create-own">
+      ✨ Tạo thiệp của riêng bạn
+    </a>
+  </main>
+
+  <!-- Customization Drawer / Modal -->
+  <aside class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">✏️ Tạo Thiệp Chúc Mừng</h2>
+        <button class="close-btn" id="btn-close-modal" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="custom-form" class="custom-form">
+        <div class="form-group">
+          <label for="input-card-count">Bước 1: Nhập số lượng thiệp muốn gửi (1 – 10)</label>
+          <input type="number" id="input-card-count" min="1" max="10" value="1" />
+        </div>
+
+        <div id="locked-fields" class="locked-fields">
+          <div class="card-tabs" id="card-editor-tabs"></div>
+
+          <div class="form-row" id="sender-recipient-row">
+            <div class="form-group">
+              <label for="input-to">Tên người nhận</label>
+              <input type="text" id="input-to" maxlength="40" />
+            </div>
+            <div class="form-group">
+              <label for="input-from">Tên người gửi</label>
+              <input type="text" id="input-from" maxlength="40" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-msg">Lời chúc của bạn</label>
+            <textarea id="input-msg" rows="3" maxlength="260"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Chọn ảnh nền</label>
+            <div class="bg-picker" id="bg-picker">
+              <button type="button" class="bg-thumb active" data-bg="1">
+                <img alt="Mẫu 1" />
+                <span>Mẫu 1</span>
+              </button>
+              <button type="button" class="bg-thumb" data-bg="2">
+                <img alt="Mẫu 2" />
+                <span>Mẫu 2</span>
+              </button>
+              <button type="button" class="bg-thumb" data-bg="3">
+                <img alt="Mẫu 3" />
+                <span>Mẫu 3</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-music">Link nhạc nền (.mp3, YouTube hoặc /music/ten-file.mp3)</label>
+            <input type="text" id="input-music" />
+          </div>
+
+          <div class="form-row" id="sender-recipient-row">
+            <div class="form-group">
+              <label for="input-music-start">Phát từ (giây)</label>
+              <input type="number" id="input-music-start" min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="input-music-end">Đến (giây, 0 = hết bài)</label>
+              <input type="number" id="input-music-end" min="0" value="0" />
+            </div>
+          </div>
+
+          <!-- Đặc quyền Tết Nguyên Đán: Lì xì -->
+          <div id="tet-lixi-section" class="tet-lixi-section" hidden>
+            <label class="lixi-toggle">
+              <input type="checkbox" id="input-lixi-enabled" />
+              <span>🧧 Kèm phong bao lì xì may mắn (Đặc quyền Tết)</span>
+            </label>
+            <div id="lixi-fields" class="lixi-fields" hidden>
+              <div class="form-group">
+                <label>Chọn mẫu phong bao lì xì</label>
+                <div class="bg-picker" id="lixi-art-picker">
+                  <button type="button" class="lixi-art-thumb active" data-art="hoamai.jpeg">
+                    <img src="./phongbao/hoamai.jpeg" alt="Hoa Mai" />
+                    <span>Hoa Mai</span>
+                  </button>
+                  <button type="button" class="lixi-art-thumb" data-art="lan.jpeg">
+                    <img src="./phongbao/lan.jpeg" alt="Lân" />
+                    <span>Múa Lân</span>
+                  </button>
+                  <button type="button" class="lixi-art-thumb" data-art="songngu.jpeg">
+                    <img src="./phongbao/songngu.jpeg" alt="Song Ngư" />
+                    <span>Song Ngư</span>
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="input-lixi-amount">Số tiền hiển thị</label>
+                <input type="text" id="input-lixi-amount" maxlength="30" />
+              </div>
+              <div class="form-group">
+                <label for="input-lixi-msg">Lời nhắn lì xì</label>
+                <input type="text" id="input-lixi-msg" maxlength="100" />
+              </div>
+
+              <label class="lixi-toggle">
+                <input type="checkbox" id="input-quiz-enabled" />
+                <span>🧠 Thêm Quiz thử thách để mở lì xì</span>
+              </label>
+
+              <div id="quiz-builder" class="quiz-builder" hidden>
+                <div class="form-group">
+                  <label for="input-quiz-count">Số lượng câu hỏi (1 – 5)</label>
+                  <input type="number" id="input-quiz-count" min="1" max="5" value="1" />
+                </div>
+                <div id="quiz-questions-list" class="quiz-questions-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="btn-reset-wish">Khôi phục mẫu</button>
+          <button type="submit" class="btn-primary">Áp dụng ngay</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Lì Xì Reveal Popup -->
+  <div class="lixi-popup-backdrop" id="lixi-popup" aria-hidden="true">
+    <div class="lixi-popup-card">
+      <button type="button" class="lixi-popup-close" id="btn-close-lixi" aria-label="Đóng">✕</button>
+      <div id="lixi-quiz-view" class="lixi-quiz-view" hidden>
+        <div class="lixi-popup-icon">🧠</div>
+        <div class="lixi-popup-label">Thử Thách Mở Lì Xì</div>
+        <div id="recipient-quiz-list" class="recipient-quiz-list"></div>
+        <p id="quiz-error-msg" class="quiz-error-msg" hidden>😅 Có câu chưa đúng rồi, chọn lại nhé!</p>
+        <button type="button" class="btn-primary" id="btn-submit-quiz" style="width:100%;margin-top:8px;">🎁 Mở khóa Lì Xì</button>
+      </div>
+      <div id="lixi-reward-view">
+        <div class="lixi-envelope-stage" id="lixi-envelope-stage" role="button" tabindex="0" aria-label="Chạm để rút lì xì">
+          <div class="lixi-money-slip" id="lixi-money-slip">
+            <div class="lixi-popup-label">Lộc Đầu Xuân</div>
+            <div class="lixi-popup-amount" id="lixi-display-amount">500.000đ</div>
+            <p class="lixi-popup-msg" id="lixi-display-msg">Chúc bạn năm mới phát tài phát lộc!</p>
+          </div>
+          <div class="lixi-art-cover">
+            <img id="lixi-art-img" src="./phongbao/hoamai.jpeg" alt="Phong bao lì xì" />
+            <span class="lixi-tap-badge" id="lixi-tap-badge">Chạm để rút lì xì ✨</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Audio Player -->
+  <audio id="bg-audio" preload="auto" crossorigin="anonymous"></audio>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
