@@ -16,6 +16,14 @@
   <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body data-holiday="tet">
+  <script>
+    (function(){
+      var h = location.hash.replace("#", "");
+      if (/^(tet|christmas|newyear|valentine|birthday|midautumn|womensday)$/.test(h)) {
+        document.body.setAttribute("data-holiday", h);
+      }
+    })();
+  </script>
   <!-- Holiday Background Photo Layer -->
   <div class="bg-photo" aria-hidden="true"></div>
 
