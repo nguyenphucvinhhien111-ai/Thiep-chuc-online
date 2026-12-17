@@ -8,7 +8,7 @@ const HOLIDAYS = {
     badge: "Chúc Mừng Năm Mới",
     emoji: "🧧",
     title: "An Khang Thịnh Vượng",
-    date: "Xuân Bính Ngọ",
+    date: "Xuân Đinh Mùi 2027",
     seal: "福",
     particleType: "blossom",
     wishes: [
@@ -515,7 +515,7 @@ function playChimeMelody() {
 
         const start = audioCtx.currentTime + idx * 0.28;
         gain.gain.setValueAtTime(0.001, start);
-        gain.gain.exponentialRampToValueAtTime(0.055, start + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.28, start + 0.04);
         gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.95);
 
         osc.connect(gain);
@@ -1009,12 +1009,24 @@ if (lixiEnvelopeStage) {
   });
 }
 
+function formatVND(val) {
+  const digits = String(val || "").replace(/\D/g, "");
+  if (!digits) return val || "68.000 VNĐ";
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " VNĐ";
+}
+
 if (cardLixiBtn) {
   cardLixiBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    lixiDisplayAmount.textContent = customData.lixi.amount || "68.000đ";
+    lixiDisplayAmount.textContent = formatVND(customData.lixi.amount);
     lixiDisplayMsg.textContent = customData.lixi.msg || "Chúc bạn năm mới phát tài phát lộc!";
-    if (lixiArtImg) lixiArtImg.src = `./phongbao/${customData.lixi.art || "hoamai.jpeg"}`;
+    const art = customData.lixi.art || "hoamai.jpeg";
+    if (lixiArtImg) lixiArtImg.src = `./phongbao/${art}`;
+    const slip = document.getElementById("lixi-money-slip");
+    if (slip) {
+      const slipMap = { "hoamai.jpeg": "lixi_1.jpeg", "lan.jpeg": "lixi_2.jpeg", "songngu.jpeg": "lixi_3.jpeg" };
+      slip.style.backgroundImage = `url("./lixi/${slipMap[art] || "lixi_1.jpeg"}")`;
+    }
     if (lixiEnvelopeStage) lixiEnvelopeStage.classList.remove("pulled");
     const quiz = Array.isArray(customData.lixi.quiz) ? customData.lixi.quiz : [];
     if (quiz.length > 0) {
@@ -1038,6 +1050,7 @@ if (cardLixiBtn) {
       lixiRewardView.hidden = false;
       triggerCelebrationBurst();
     }
+    document.body.classList.add("lixi-open");
     lixiPopup.classList.add("show");
     lixiPopup.setAttribute("aria-hidden", "false");
   });
@@ -1063,12 +1076,14 @@ if (btnSubmitQuiz) {
 }
 
 document.getElementById("btn-close-lixi").addEventListener("click", () => {
+  document.body.classList.remove("lixi-open");
   lixiPopup.classList.remove("show");
   lixiPopup.setAttribute("aria-hidden", "true");
 });
 
 lixiPopup.addEventListener("click", (e) => {
   if (e.target === lixiPopup) {
+    document.body.classList.remove("lixi-open");
     lixiPopup.classList.remove("show");
     lixiPopup.setAttribute("aria-hidden", "true");
   }
