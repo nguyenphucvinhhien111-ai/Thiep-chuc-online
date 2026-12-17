@@ -208,7 +208,9 @@ function applyHoliday(key, keepCustomMsg = false) {
   }
 
   renderCardText();
-  resetParticlesForHoliday(data.particleType);
+  if (data.particleType !== activeType) {
+    resetParticlesForHoliday(data.particleType);
+  }
 }
 
 function renderCardText() {
@@ -1186,7 +1188,30 @@ function refreshCharCounters() {
   });
 }
 
+function preloadBackgrounds() {
+  const isMobile = window.innerWidth <= 768;
+  const device = isMobile ? "mobile" : "desktop";
+  const urls = [];
+  Object.values(BG_PREFIXES).forEach((prefix) => {
+    for (let i = 1; i <= 3; i++) {
+      urls.push(`./background/${prefix}_${device}_${i}.jpeg`);
+    }
+  });
+  let idx = 0;
+  function loadNext() {
+    if (idx >= urls.length) return;
+    const img = new Image();
+    img.src = urls[idx++];
+    img.onload = img.onerror = () => {
+      if (typeof img.decode === "function") img.decode().catch(() => {});
+      setTimeout(loadNext, 60);
+    };
+  }
+  setTimeout(loadNext, 600);
+}
+
 // Init
 loadFromURL();
 refreshCharCounters();
 animate();
+preloadBackgrounds();
