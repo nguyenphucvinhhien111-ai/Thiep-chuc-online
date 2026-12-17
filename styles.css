@@ -421,10 +421,8 @@ body[data-holiday="tet"] .swaying-lanterns {
   justify-content: center;
   gap: 12px;
   padding: 14px 24px;
-  background: rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--glass-border);
+  background: transparent;
+  border-bottom: none;
   flex-wrap: wrap;
 }
 
@@ -1645,10 +1643,8 @@ body.mobile-orb-opened .holiday-badge {
   .top-bar {
     padding: 10px 12px 6px;
     gap: 8px;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent);
+    background: transparent;
     border-bottom: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
   .brand {
     display: none;
