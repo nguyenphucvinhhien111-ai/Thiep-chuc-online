@@ -347,6 +347,7 @@ function loadFromURL() {
       if (data.ms) customData.musicStart = Math.max(0, Number(data.ms) || 0);
       if (data.me) customData.musicEnd = Math.max(0, Number(data.me) || 0);
       applyHoliday(data.h && HOLIDAYS[data.h] ? data.h : "tet", Boolean(customData.cards[0].msg));
+      tryAutoPlayRecipientMusic();
       return;
     }
   }
@@ -464,10 +465,25 @@ window.onYouTubeIframeAPIReady = function () {
   }
 };
 
+let isMusicPlaying = false;
+
+function tryAutoPlayRecipientMusic() {
+  if (!soundEnabled && !isRecipientMode) return;
+  playCardMusic();
+  const unlock = () => {
+    if (!isMusicPlaying && (soundEnabled || isRecipientMode)) {
+      playCardMusic();
+    }
+    document.removeEventListener("pointerdown", unlock);
+  };
+  document.addEventListener("pointerdown", unlock, { once: true });
+}
+
 function playCardMusic() {
+  if (isMusicPlaying) return;
+  isMusicPlaying = true;
   const ytId = extractYouTubeId(customData.music);
   if (ytId) {
-    stopCardMusic();
     ensureYouTubePlayer(ytId, customData.musicStart || 0);
     return;
   }
@@ -477,6 +493,7 @@ function playCardMusic() {
     }
     bgAudio.currentTime = customData.musicStart || 0;
     bgAudio.play().catch(() => {
+      isMusicPlaying = false;
       playChimeMelody();
     });
   } else {
@@ -485,6 +502,7 @@ function playCardMusic() {
 }
 
 function stopCardMusic() {
+  isMusicPlaying = false;
   if (!bgAudio.paused) {
     bgAudio.pause();
   }
