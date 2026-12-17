@@ -485,8 +485,15 @@ function tryAutoPlayRecipientMusic() {
   document.addEventListener("pointerdown", unlock, { once: true });
 }
 
+function isActuallyPlaying() {
+  const ytId = extractYouTubeId(customData.music);
+  if (ytId) return Boolean(ytPlayer && ytReady && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1);
+  if (customData.music) return !bgAudio.paused;
+  return Boolean(melodyTimer && audioCtx && audioCtx.state === "running");
+}
+
 function playCardMusic() {
-  if (isMusicPlaying) return;
+  if (isActuallyPlaying()) return;
   isMusicPlaying = true;
   const ytId = extractYouTubeId(customData.music);
   if (ytId) {
