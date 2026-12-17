@@ -1548,8 +1548,6 @@ body.recipient-mode.preview-active #btn-preview-recipient {
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.7);
   background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.14));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), 0 0 12px var(--accent-soft);
   cursor: pointer;
   animation: messengerShake 1.25s ease-in-out infinite;
@@ -1643,6 +1641,9 @@ body.mobile-orb-opened .holiday-badge {
 }
 
 @media (max-width: 640px) {
+  .ambient-orbs {
+    display: none;
+  }
   .top-bar {
     padding: 10px 12px 6px;
     gap: 8px;
