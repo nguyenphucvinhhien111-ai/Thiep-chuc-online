@@ -15,13 +15,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,600;0,700;1,600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=2" />
 </head>
-<body data-holiday="tet">
+<body>
   <script>
     (function(){
       var p = location.pathname.replace(/^\/|\/$/g, "") || location.hash.replace("#", "");
-      if (/^(tet|christmas|newyear|valentine|birthday|midautumn|womensday)$/.test(p)) {
-        document.body.setAttribute("data-holiday", p);
-      }
+      var h = /^(tet|christmas|newyear|valentine|birthday|midautumn|womensday)$/.test(p) ? p : "tet";
+      document.body.setAttribute("data-holiday", h);
     })();
   </script>
   <!-- Holiday Background Photo Layer -->
@@ -61,7 +60,7 @@
     </div>
 
     <nav class="holiday-nav" aria-label="Chọn ngày lễ">
-      <button class="holiday-pill active" data-holiday="tet">🏮 Tết Nguyên Đán</button>
+      <button class="holiday-pill" data-holiday="tet">🏮 Tết Nguyên Đán</button>
       <button class="holiday-pill" data-holiday="christmas">🎄 Giáng Sinh</button>
       <button class="holiday-pill" data-holiday="newyear">🎆 Năm Mới</button>
       <button class="holiday-pill" data-holiday="valentine">💖 Valentine</button>
